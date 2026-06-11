@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Report — VDR</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav no-print">
+    <a class="nav-brand" href="index.html">
+      <i class="ti ti-car"></i> VDR
+    </a>
+    <a class="nav-link" href="index.html">
+      <i class="ti ti-file-plus"></i> New Report
+    </a>
+    <a class="nav-link active" href="dashboard.html">
+      <i class="ti ti-layout-dashboard"></i> Dashboard
+    </a>
+  </nav>
+
+  <div class="page" id="reportContent">
+
+    <!-- TOOLBAR -->
+    <div class="no-print"
+         style="display:flex;justify-content:space-between;align-items:center;
+                margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+      <a href="dashboard.html" class="btn btn-outline">
+        <i class="ti ti-arrow-left"></i> Back
+      </a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btnInvoiced" class="btn btn-outline">
+          <i class="ti ti-check"></i> Mark as Invoiced
+        </button>
+        <a id="btnEdit" href="#" class="btn btn-primary">
+          <i class="ti ti-edit"></i> Edit
+        </a>
+        <button id="btnPrint" class="btn btn-dark">
+          <i class="ti ti-printer"></i> Print / PDF
+        </button>
+        <button id="btnDelete" class="btn btn-danger">
+          <i class="ti ti-trash"></i> Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- REPORT HEADER -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;
+                  flex-wrap:wrap;gap:16px;">
+        <div>
+          <p style="font-size:12px;color:var(--gray-400);font-weight:700;
+                    text-transform:uppercase;letter-spacing:.5px;">Vehicle Registration</p>
+          <h1 style="font-size:32px;font-weight:700;letter-spacing:2px;margin-top:2px;"
+              id="rVehicleReg">—</h1>
+        </div>
+        <div style="text-align:right;">
+          <p style="font-size:12px;color:var(--gray-400);font-weight:700;
+                    text-transform:uppercase;letter-spacing:.5px;">Report Date</p>
+          <p style="font-size:18px;font-weight:600;margin-top:2px;" id="rDate">—</p>
+          <p style="font-size:11px;color:var(--gray-400);margin-top:4px;" id="rCreatedAt"></p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row2">
+        <div>
+          <p style="font-size:11px;color:var(--gray-400);font-weight:700;
+                    text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Customer</p>
+          <p style="font-size:15px;font-weight:600;" id="rCustomerName">—</p>
+        </div>
+        <div>
+          <p style="font-size:11px;color:var(--gray-400);font-weight:700;
+                    text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Operative</p>
+          <p style="font-size:15px;font-weight:600;" id="rOperativeName">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAMAGE ITEMS -->
+    <div class="card">
+      <div class="section-title">Damage Items</div>
+      <div id="rItems"></div>
+    </div>
+
+    <!-- TOTALS -->
+    <div class="card">
+      <div class="section-title">Totals</div>
+      <div class="totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="rSubtotal">£0.00</strong>
+        </div>
+        <div class="total-row">
+          <span>VAT (20%)</span>
+          <strong id="rVat">£0.00</strong>
+        </div>
+        <div class="total-row total-grand">
+          <span>Grand Total</span>
+          <strong id="rGrand">£0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="card">
+      <div class="section-title">Signatures</div>
+      <div class="signature-grid">
+        <div class="signature-box">
+          <label><i class="ti ti-user"></i> Customer Signature</label>
+          <canvas id="viewSigCustomer"></canvas>
+        </div>
+        <div class="signature-box">
+          <label><i class="ti ti-id-badge"></i> Operative Signature</label>
+          <canvas id="viewSigOperative"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="report.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!localStorage.getItem('vdr_logged_in')) {
+        location.href = 'login.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

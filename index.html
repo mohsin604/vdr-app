@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Damage Report — VDR</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .photo-zone input[type="file"] { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav no-print">
+    <a class="nav-brand" href="index.html">
+      <i class="ti ti-car"></i> VDR
+    </a>
+    <a class="nav-link active" href="index.html">
+      <i class="ti ti-file-plus"></i> New Report
+    </a>
+    <a class="nav-link" href="dashboard.html">
+      <i class="ti ti-layout-dashboard"></i> Dashboard
+    </a>
+  </nav>
+
+  <div class="page">
+
+    <div id="formWrap">
+
+      <!-- PAGE TITLE -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:22px;font-weight:700;">Vehicle Damage Report</h2>
+          <p style="font-size:13px;color:var(--gray-400);margin-top:2px;">
+            Fill in vehicle details, add damage items, then save.
+          </p>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="printBtn" class="btn btn-outline">
+            <i class="ti ti-printer"></i> Print
+          </button>
+          <button id="saveBtn" class="btn btn-success">
+            <i class="ti ti-device-floppy"></i> Save Report
+          </button>
+        </div>
+      </div>
+
+      <!-- VEHICLE INFO -->
+      <div class="card">
+        <div class="section-title">Vehicle Information</div>
+        <div class="row2">
+          <div class="field">
+            <label>Vehicle Registration *</label>
+            <input type="text" id="vehicleReg" placeholder="AB12 CDE"
+                   style="text-transform:uppercase;font-weight:600;letter-spacing:1px;">
+          </div>
+          <div class="field">
+            <label>Date *</label>
+            <input type="date" id="date">
+          </div>
+          <div class="field">
+            <label>Customer Name</label>
+            <input type="text" id="customerName" placeholder="John Smith">
+          </div>
+          <div class="field">
+            <label>Operative Name</label>
+            <input type="text" id="operativeName" placeholder="Jane Doe">
+          </div>
+        </div>
+      </div>
+
+      <!-- DAMAGE ITEMS -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span class="section-title" style="margin:0;">Damage Items</span>
+          <button id="addCardBtn" class="btn btn-primary btn-sm no-print">
+            <i class="ti ti-plus"></i> Add Item
+          </button>
+        </div>
+
+        <div id="damageCards"></div>
+      </div>
+
+      <!-- TOTALS -->
+      <div class="card">
+        <div class="section-title">Summary</div>
+        <div class="totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">£0.00</strong>
+          </div>
+          <div class="total-row">
+            <span>VAT (20%)</span>
+            <strong id="vat">£0.00</strong>
+          </div>
+          <div class="total-row total-grand">
+            <span>Grand Total</span>
+            <strong id="grand">£0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGNATURES -->
+      <div class="card">
+        <div class="section-title">Signatures</div>
+        <div class="signature-grid">
+          <div class="signature-box">
+            <label><i class="ti ti-user"></i> Customer Signature</label>
+            <canvas id="sigCustomer"></canvas>
+            <button class="btn btn-danger btn-sm no-print"
+                    onclick="clearSignaturePad('sigCustomer')"
+                    style="margin-top:8px;">
+              <i class="ti ti-eraser"></i> Clear
+            </button>
+          </div>
+          <div class="signature-box">
+            <label><i class="ti ti-id-badge"></i> Operative Signature</label>
+            <canvas id="sigOperative"></canvas>
+            <button class="btn btn-danger btn-sm no-print"
+                    onclick="clearSignaturePad('sigOperative')"
+                    style="margin-top:8px;">
+              <i class="ti ti-eraser"></i> Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVE FOOTER -->
+      <div class="no-print" style="display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;">
+        <a href="dashboard.html" class="btn btn-outline">
+          <i class="ti ti-arrow-left"></i> Back to Dashboard
+        </a>
+        <button id="saveBtn2" class="btn btn-success"
+                onclick="saveForm()">
+          <i class="ti ti-device-floppy"></i> Save Report
+        </button>
+      </div>
+
+    </div><!-- /formWrap -->
+
+  </div><!-- /page -->
+
+  <!-- SCRIPTS — order matters -->
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="signature.js"></script>
+  <script src="form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkLogin();
+    });
+  </script>
+
+</body>
+</html>
